@@ -5,3 +5,6 @@ __pycache__/
 .venv/
 .env
 .DS_Store
+node_modules/
+Reviews.csv
+lab09_colab_outputs.zip

@@ -1,0 +1,442 @@
+{
+  "hardware": {
+    "gpu_name": "Tesla T4",
+    "torch_cuda": true,
+    "tf_gpus": [
+      "PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')"
+    ]
+  },
+  "config": {
+    "nrows": 30000,
+    "max_text_len": 35,
+    "max_summary_len": 8,
+    "latent_dim": 256,
+    "embedding_dim": 128,
+    "epochs": 15,
+    "batch_size": 128,
+    "dropout": 0.3,
+    "x_voc": 4957,
+    "y_voc": 919,
+    "eval_n": 500,
+    "beam_n": 200
+  },
+  "dataset_stats": {
+    "initial_rows": 30000,
+    "dedup_rows": 28063,
+    "text_within_ratio": 0.6093432633716994,
+    "summary_within_ratio": 0.9413106225278837,
+    "text_truncated_ratio": 0.3906567366283006,
+    "summary_truncated_ratio": 0.05868937747211631,
+    "length_filtered_rows": 16547,
+    "train_samples": 13228,
+    "test_samples": 3307
+  },
+  "histories": {
+    "main": {
+      "accuracy": [
+        0.6549742817878723,
+        0.6966703534126282,
+        0.6967039704322815,
+        0.6966871023178101,
+        0.6968129873275757,
+        0.698367178440094,
+        0.6989634037017822,
+        0.6992488503456116,
+        0.7010969519615173,
+        0.7029029130935669,
+        0.7038437724113464,
+        0.7048097848892212,
+        0.7054817080497742,
+        0.7067413926124573,
+        0.7080182433128357
+      ],
+      "loss": [
+        2.2957606315612793,
+        1.9414540529251099,
+        1.9280022382736206,
+        1.9192794561386108,
+        1.9039709568023682,
+        1.8766103982925415,
+        1.8462696075439453,
+        1.8175386190414429,
+        1.7912081480026245,
+        1.7672208547592163,
+        1.7476086616516113,
+        1.7287462949752808,
+        1.7131937742233276,
+        1.696480393409729,
+        1.679886817932129
+      ],
+      "val_accuracy": [
+        0.7029533386230469,
+        0.7029533386230469,
+        0.7029533386230469,
+        0.7029533386230469,
+        0.7042302489280701,
+        0.7037262320518494,
+        0.7034236788749695,
+        0.7045660614967346,
+        0.7053723931312561,
+        0.7057756781578064,
+        0.7075563073158264,
+        0.7080938816070557,
+        0.709236204624176,
+        0.7104794979095459,
+        0.7104794979095459
+      ],
+      "val_loss": [
+        1.9245319366455078,
+        1.8990466594696045,
+        1.8914790153503418,
+        1.8834813833236694,
+        1.8627935647964478,
+        1.8348501920700073,
+        1.8084290027618408,
+        1.7865389585494995,
+        1.7670377492904663,
+        1.7505377531051636,
+        1.74099862575531,
+        1.7250185012817383,
+        1.712196707725525,
+        1.702377200126648,
+        1.6953439712524414
+      ]
+    },
+    "noattn": {
+      "accuracy": [
+        0.6514212489128113,
+        0.6967291235923767,
+        0.6967291235923767,
+        0.6967291235923767,
+        0.6973085999488831,
+        0.6983166933059692,
+        0.69879549741745,
+        0.6994086503982544,
+        0.7002066373825073,
+        0.7018362879753113,
+        0.7029281258583069,
+        0.703507661819458,
+        0.7042299509048462,
+        0.705170750617981,
+        0.7052969336509705
+      ],
+      "loss": [
+        2.343815803527832,
+        1.9409397840499878,
+        1.9265276193618774,
+        1.9165529012680054,
+        1.9003275632858276,
+        1.8781567811965942,
+        1.8574466705322266,
+        1.8378866910934448,
+        1.8165534734725952,
+        1.7938876152038574,
+        1.7739012241363525,
+        1.7560006380081177,
+        1.740119218826294,
+        1.725121021270752,
+        1.7114765644073486
+      ],
+      "val_accuracy": [
+        0.7029533386230469,
+        0.7029533386230469,
+        0.7029533386230469,
+        0.7029533386230469,
+        0.704196572303772,
+        0.7039614319801331,
+        0.7040622234344482,
+        0.7052043676376343,
+        0.7062122821807861,
+        0.7077915668487549,
+        0.7078924179077148,
+        0.7082956433296204,
+        0.7087996006011963,
+        0.7094715237617493,
+        0.7101098299026489
+      ],
+      "val_loss": [
+        1.913800835609436,
+        1.8919516801834106,
+        1.8843225240707397,
+        1.8761372566223145,
+        1.856465220451355,
+        1.83688485622406,
+        1.821209192276001,
+        1.8044264316558838,
+        1.78260338306427,
+        1.7668471336364746,
+        1.751534342765808,
+        1.7368263006210327,
+        1.7260541915893555,
+        1.7180265188217163,
+        1.7094640731811523
+      ]
+    },
+    "enc1": {
+      "accuracy": [
+        0.6540419459342957,
+        0.69673752784729,
+        0.6966786980628967,
+        0.6966703534126282,
+        0.6976784467697144,
+        0.6984175443649292,
+        0.6986191272735596,
+        0.699290931224823,
+        0.7004331946372986,
+        0.7016007304191589,
+        0.7024158239364624,
+        0.7029198408126831,
+        0.7036757469177246,
+        0.7042553424835205,
+        0.7052379846572876
+      ],
+      "loss": [
+        2.2877893447875977,
+        1.9425952434539795,
+        1.928983449935913,
+        1.9192159175872803,
+        1.9019873142242432,
+        1.875076174736023,
+        1.8501999378204346,
+        1.8293726444244385,
+        1.8124213218688965,
+        1.7983498573303223,
+        1.785377860069275,
+        1.7727371454238892,
+        1.7603108882904053,
+        1.747310996055603,
+        1.7336225509643555
+      ],
+      "val_accuracy": [
+        0.7029533386230469,
+        0.7029533386230469,
+        0.7029533386230469,
+        0.7037261724472046,
+        0.7038941979408264,
+        0.7034238576889038,
+        0.7035918235778809,
+        0.703423798084259,
+        0.7043308615684509,
+        0.7052716016769409,
+        0.7061452865600586,
+        0.7068172097206116,
+        0.707455575466156,
+        0.7085307836532593,
+        0.7090682983398438
+      ],
+      "val_loss": [
+        1.9220131635665894,
+        1.8984125852584839,
+        1.890232801437378,
+        1.8835821151733398,
+        1.8613719940185547,
+        1.8352956771850586,
+        1.81745445728302,
+        1.8005627393722534,
+        1.7886972427368164,
+        1.7770118713378906,
+        1.7669477462768555,
+        1.7569301128387451,
+        1.7468522787094116,
+        1.7364894151687622,
+        1.7263386249542236
+      ]
+    }
+  },
+  "bleu": {
+    "train_main": {
+      "individual_bleu1": 0.060913798517309256,
+      "individual_bleu2": 0.0122089591866951,
+      "individual_bleu3": 0.0001220895918669509,
+      "individual_bleu4": 0.0001220895918669509,
+      "cumulative_bleu1": 0.060913798517309256,
+      "cumulative_bleu2": 0.027270755031799123,
+      "cumulative_bleu3": 0.004494599392766782,
+      "cumulative_bleu4": 0.0018246850006880507,
+      "mean_sentence_bleu1": 0.06348556001111952,
+      "mean_sentence_bleu4": 0.019134444352604665
+    },
+    "val_main": {
+      "individual_bleu1": 0.06524286580009049,
+      "individual_bleu2": 0.00997490926010272,
+      "individual_bleu3": 0.00012468636575128393,
+      "individual_bleu4": 0.00012468636575128393,
+      "cumulative_bleu1": 0.06524286580009049,
+      "cumulative_bleu2": 0.025510618695456243,
+      "cumulative_bleu3": 0.004329326268505965,
+      "cumulative_bleu4": 0.0017834871272883344,
+      "mean_sentence_bleu1": 0.06555292286260457,
+      "mean_sentence_bleu4": 0.019087718668256926
+    },
+    "val_noattn": {
+      "individual_bleu1": 0.06345270227309653,
+      "individual_bleu2": 0.00945040246620586,
+      "individual_bleu3": 0.00013500574951722652,
+      "individual_bleu4": 0.00013500574951722652,
+      "cumulative_bleu1": 0.06345270227309653,
+      "cumulative_bleu2": 0.024487825016711828,
+      "cumulative_bleu3": 0.0043259772407699135,
+      "cumulative_bleu4": 0.001818240130023499,
+      "mean_sentence_bleu1": 0.06371747124353151,
+      "mean_sentence_bleu4": 0.018780297229270906
+    },
+    "val_enc1": {
+      "individual_bleu1": 0.053327271059304515,
+      "individual_bleu2": 0.0067502874758613345,
+      "individual_bleu3": 0.00013500574951722652,
+      "individual_bleu4": 0.00013500574951722652,
+      "cumulative_bleu1": 0.053327271059304515,
+      "cumulative_bleu2": 0.01897299159208916,
+      "cumulative_bleu3": 0.0036492865315368027,
+      "cumulative_bleu4": 0.001600457106727335,
+      "mean_sentence_bleu1": 0.05374144996086978,
+      "mean_sentence_bleu4": 0.015986109297178613
+    }
+  },
+  "ablation_table": [
+    {
+      "Model": "3-Layer Encoder + Attention (Main)",
+      "Params": 3062679,
+      "Epochs Run": 15,
+      "Train Time (s)": 51.2,
+      "Best Val Loss": 1.6953,
+      "Best Val Acc (%)": 71.05,
+      "Cum BLEU-1": 0.0652,
+      "Cum BLEU-2": 0.0255,
+      "Cum BLEU-4": 0.0018
+    },
+    {
+      "Model": "3-Layer Encoder (No Attention)",
+      "Params": 2827415,
+      "Epochs Run": 15,
+      "Train Time (s)": 49.9,
+      "Best Val Loss": 1.7095,
+      "Best Val Acc (%)": 71.01,
+      "Cum BLEU-1": 0.0635,
+      "Cum BLEU-2": 0.0245,
+      "Cum BLEU-4": 0.0018
+    },
+    {
+      "Model": "1-Layer Encoder + Attention",
+      "Params": 2012055,
+      "Epochs Run": 15,
+      "Train Time (s)": 30.8,
+      "Best Val Loss": 1.7263,
+      "Best Val Acc (%)": 70.91,
+      "Cum BLEU-1": 0.0533,
+      "Cum BLEU-2": 0.019,
+      "Cum BLEU-4": 0.0016
+    }
+  ],
+  "ex2_samples": [
+    {
+      "review": "buy exact kit target regular price save outrageous price ridiculous shipping costs normally like deals amazon",
+      "reference": "not deal",
+      "with_attention": "great product",
+      "without_attention": "great product"
+    },
+    {
+      "review": "used past weekend tastes pretty standard suppose variety ingredients put inside ok",
+      "reference": "mix",
+      "with_attention": "great product",
+      "without_attention": "great product"
+    },
+    {
+      "review": "would buy desperate dessert anything else prepared would probably satisfy cravings plan serve guests though",
+      "reference": "",
+      "with_attention": "great product",
+      "without_attention": "great product"
+    },
+    {
+      "review": "tried sample package nice cold mornings coffee drinker hot tea stay",
+      "reference": "milk cocoa",
+      "with_attention": "great product",
+      "without_attention": "great product"
+    },
+    {
+      "review": "excellent cereal get shipment every months boxes damaged contents okay kashi golean good source protein fiber recommend fruit mixing another",
+      "reference": "kashi cereal oz",
+      "with_attention": "great product",
+      "without_attention": "great product"
+    }
+  ],
+  "ex4_top5": [
+    {
+      "val_index": 26,
+      "polarity_flip": true,
+      "bleu1": 0.5,
+      "bleu4": 0.1495,
+      "review": "lemon grass gives tea little richer flavor mint strong one favorite green teas automatic delivery means dont sale",
+      "reference": "nice tea",
+      "predicted": "great tea"
+    },
+    {
+      "val_index": 156,
+      "polarity_flip": true,
+      "bleu1": 0.5,
+      "bleu4": 0.1495,
+      "review": "food daughter eat really enjoys packaging great never broken ordered times",
+      "reference": "great stuff",
+      "predicted": "great product"
+    },
+    {
+      "val_index": 376,
+      "polarity_flip": true,
+      "bleu1": 0.5,
+      "bleu4": 0.1495,
+      "review": "never made smoothies home sure product would arrived made banana smoothies great since made banana strawberry strawberry blueberry banana love product",
+      "reference": "great",
+      "predicted": "great product"
+    },
+    {
+      "val_index": 490,
+      "polarity_flip": true,
+      "bleu1": 0.3033,
+      "bleu4": 0.0907,
+      "review": "first tasted tea fine ordered next day amazon never grow tired flavor paris tea constantly many layers textures taste",
+      "reference": "paris tea from",
+      "predicted": "great tea"
+    },
+    {
+      "val_index": 473,
+      "polarity_flip": false,
+      "bleu1": 0.6065,
+      "bleu4": 0.1918,
+      "review": "coffee stomach went search healthy organic alternative morning discovered little jasmine strong green tea superb less caffeine life much person",
+      "reference": "great coffee substitute",
+      "predicted": "great coffee"
+    }
+  ],
+  "beam_table": [
+    {
+      "Strategy": "Greedy (k=1)",
+      "Cum BLEU-1": 0.0612,
+      "Cum BLEU-2": 0.0141,
+      "Cum BLEU-3": 0.004,
+      "Cum BLEU-4": 0.0021,
+      "Mean Sent BLEU-4": 0.0178,
+      "Total Runtime (s)": 19.07,
+      "ms / Review": 95.35
+    },
+    {
+      "Strategy": "Beam Search (k=3)",
+      "Cum BLEU-1": 0.0317,
+      "Cum BLEU-2": 0.0024,
+      "Cum BLEU-3": 0.001,
+      "Cum BLEU-4": 0.0007,
+      "Mean Sent BLEU-4": 0.014,
+      "Total Runtime (s)": 23.74,
+      "ms / Review": 118.71
+    },
+    {
+      "Strategy": "Beam Search (k=5)",
+      "Cum BLEU-1": 0.0014,
+      "Cum BLEU-2": 0.0001,
+      "Cum BLEU-3": 0.0,
+      "Cum BLEU-4": 0.0,
+      "Mean Sent BLEU-4": 0.0093,
+      "Total Runtime (s)": 25.6,
+      "ms / Review": 128.01
+    }
+  ]
+}

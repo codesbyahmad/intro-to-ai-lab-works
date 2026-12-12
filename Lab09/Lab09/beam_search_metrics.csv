@@ -1,0 +1,4 @@
+Strategy,Cum BLEU-1,Cum BLEU-2,Cum BLEU-3,Cum BLEU-4,Mean Sent BLEU-4,Total Runtime (s),ms / Review
+Greedy (k=1),0.0612,0.0141,0.004,0.0021,0.0178,19.07,95.35
+Beam Search (k=3),0.0317,0.0024,0.001,0.0007,0.014,23.74,118.71
+Beam Search (k=5),0.0014,0.0001,0.0,0.0,0.0093,25.6,128.01

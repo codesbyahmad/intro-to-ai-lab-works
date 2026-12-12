@@ -1,0 +1,4 @@
+Model,Params,Epochs Run,Train Time (s),Best Val Loss,Best Val Acc (%),Cum BLEU-1,Cum BLEU-2,Cum BLEU-4
+3-Layer Encoder + Attention (Main),3062679,15,51.2,1.6953,71.05,0.0652,0.0255,0.0018
+3-Layer Encoder (No Attention),2827415,15,49.9,1.7095,71.01,0.0635,0.0245,0.0018
+1-Layer Encoder + Attention,2012055,15,30.8,1.7263,70.91,0.0533,0.019,0.0016
