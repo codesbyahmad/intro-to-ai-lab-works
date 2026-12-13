@@ -10,10 +10,13 @@ text summarization:
 
 from __future__ import annotations
 
+import os
 import pickle
 import re
 from pathlib import Path
-from typing import Dict, List, Tuple
+from typing import Dict, Tuple
+
+os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "2")
 
 import nltk
 import numpy as np
@@ -64,7 +67,6 @@ CONTRACTION_MAPPING: Dict[str, str] = {
     "you're": "you are", "you've": "you have",
 }
 
-_HTML_RE = re.compile(r"<[^>]+>")
 _PARENS_RE = re.compile(r"\([^)]*\)")
 _POSSESSIVE_RE = re.compile(r"'s\b")
 _NON_ALPHA_RE = re.compile(r"[^a-zA-Z]")

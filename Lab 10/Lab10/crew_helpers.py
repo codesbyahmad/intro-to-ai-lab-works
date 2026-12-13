@@ -15,10 +15,11 @@ Provides:
 from __future__ import annotations
 
 import asyncio
-import json
+import logging
 import os
 import re
 import time
+import warnings
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Tuple
@@ -29,8 +30,12 @@ from crewai.tools import BaseTool
 from crewai_tools import SerperDevTool
 from pydantic import Field, PrivateAttr
 
-
 os.environ["OTEL_SDK_DISABLED"] = "true"
+os.environ.setdefault("CREWAI_TRACING_ENABLED", "false")
+os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
+os.environ.setdefault("HF_HUB_VERBOSITY", "error")
+logging.getLogger("crewai.llms.base_llm").setLevel(logging.ERROR)
+logging.getLogger("huggingface_hub").setLevel(logging.ERROR)
 
 
 # ---------------------------------------------------------------------------
@@ -266,12 +271,18 @@ _LOCAL_MODEL_CACHE: Dict[str, Tuple[Any, Any]] = {}
 def _get_local_hf_model(model_id: str) -> Tuple[Any, Any]:
     if model_id not in _LOCAL_MODEL_CACHE:
         import torch
-        from transformers import AutoModelForCausalLM, AutoTokenizer
+        from huggingface_hub import logging as hub_logging
+        from transformers import AutoModelForCausalLM, AutoTokenizer, logging as hf_logging
 
+        hf_logging.set_verbosity_error()
+        hub_logging.set_verbosity_error()
+        logging.getLogger("huggingface_hub").setLevel(logging.ERROR)
         torch.set_num_threads(min(6, os.cpu_count() or 6))
         print(f"Loading local instruct model '{model_id}' on CPU (cached after first download)...")
-        tok = AutoTokenizer.from_pretrained(model_id)
-        mdl = AutoModelForCausalLM.from_pretrained(model_id, dtype=torch.float32)
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            tok = AutoTokenizer.from_pretrained(model_id)
+            mdl = AutoModelForCausalLM.from_pretrained(model_id, dtype=torch.float32)
         mdl.eval()
         _LOCAL_MODEL_CACHE[model_id] = (tok, mdl)
     return _LOCAL_MODEL_CACHE[model_id]
@@ -280,7 +291,8 @@ def _get_local_hf_model(model_id: str) -> Tuple[Any, Any]:
 class LocalTransformersLLM(BaseLLM):
     """CrewAI BaseLLM implementation backed by a local HuggingFace causal LM."""
 
-    max_new_tokens: int = Field(default=120)
+    max_new_tokens: int = Field(default=100)
+    seed: int = Field(default=42)
     _tok: Any = PrivateAttr(default=None)
     _mdl: Any = PrivateAttr(default=None)
 
@@ -372,11 +384,19 @@ class LocalTransformersLLM(BaseLLM):
             "do_sample": do_sample,
         }
         if do_sample:
+            torch.manual_seed(self.seed + int(round(temp * 100)))
             gen_kwargs["temperature"] = temp
             gen_kwargs["top_p"] = 0.9
+        else:
+            # Clear sampling defaults from generation_config to avoid noisy warnings
+            gen_kwargs["temperature"] = None
+            gen_kwargs["top_p"] = None
+            gen_kwargs["top_k"] = None
 
-        with torch.no_grad():
-            out_ids = self._mdl.generate(**inputs, **gen_kwargs)
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            with torch.no_grad():
+                out_ids = self._mdl.generate(**inputs, **gen_kwargs)
 
         new_tokens = out_ids[0][inputs["input_ids"].shape[1] :]
         text = self._tok.decode(new_tokens, skip_special_tokens=True).strip()

@@ -10,8 +10,11 @@ Fixes two classic issues in the starter notebook:
 
 from __future__ import annotations
 
+import os
 import time
 from typing import Dict, List, Sequence, Tuple
+
+os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "2")
 
 import numpy as np
 import tensorflow as tf

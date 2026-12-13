@@ -1,5 +1,8 @@
+"""FastAPI backend for the interactive Tumour Classifier web app."""
+
 import json
 import pickle
+import warnings
 from pathlib import Path
 
 import pandas as pd
@@ -7,15 +10,20 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
+from sklearn.exceptions import InconsistentVersionWarning
 
-BASE = Path(__file__).parent
+BASE = Path(__file__).resolve().parent
+MODEL_PATH = BASE / "model.pkl"
 
-if not (BASE / "model.pkl").exists():
-    raise SystemExit("model.pkl not found. Run:  python train.py")
+if not MODEL_PATH.exists():
+    raise SystemExit("model.pkl not found. Run: python train.py")
 
-with open(BASE / "model.pkl", "rb") as f:
-    model = pickle.load(f)
-meta = json.loads((BASE / "metadata.json").read_text())
+with warnings.catch_warnings():
+    warnings.simplefilter("ignore", InconsistentVersionWarning)
+    with open(MODEL_PATH, "rb") as f:
+        model = pickle.load(f)
+
+meta = json.loads((BASE / "metadata.json").read_text(encoding="utf-8"))
 
 FEATURES = list(model.feature_names_in_)
 scaler = model.named_steps["scale"]
@@ -30,7 +38,7 @@ class PredictRequest(BaseModel):
 
 @app.get("/api/info")
 def info():
-    """Feature ranges (for sliders) and model quality."""
+    """Return slider feature ranges and model metrics."""
     return meta
 
 
@@ -48,7 +56,7 @@ def predict(req: PredictRequest):
     df = pd.DataFrame([{f: req.values[f] for f in FEATURES}])
     proba_benign = float(model.predict_proba(df)[0][1])
 
-    # Explain: scaled value * coefficient = push towards benign (+) / malignant (-)
+    # Scaled value * coefficient = push towards benign (+) / malignant (-)
     scaled = scaler.transform(df)[0]
     contributions = [
         {"feature": f, "effect": round(float(c * s), 3)}

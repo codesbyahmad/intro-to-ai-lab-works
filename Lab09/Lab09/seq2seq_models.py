@@ -9,8 +9,11 @@ Supports:
 
 from __future__ import annotations
 
+import os
 from dataclasses import dataclass
-from typing import Tuple
+from typing import TYPE_CHECKING, Tuple
+
+os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "2")
 
 from tensorflow.keras import backend as K
 from tensorflow.keras.layers import (
@@ -23,6 +26,9 @@ from tensorflow.keras.layers import (
     TimeDistributed,
 )
 from tensorflow.keras.models import Model
+
+if TYPE_CHECKING:
+    import numpy as np
 
 
 @dataclass
@@ -179,7 +185,7 @@ def build_seq2seq_bundle(
 
 
 def prepare_teacher_forcing_io(
-    X: "np.ndarray", y: "np.ndarray"
-) -> Tuple[list, "np.ndarray"]:
+    X: np.ndarray, y: np.ndarray
+) -> Tuple[list, np.ndarray]:
     """Create teacher-forcing inputs [X, y[:, :-1]] and shifted targets y[:, 1:, None]."""
     return [X, y[:, :-1]], y[:, 1:, None]

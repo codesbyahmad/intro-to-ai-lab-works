@@ -1,21 +1,30 @@
+"""FastAPI backend for the interactive Diabetes Predictor web app."""
+
 import pickle
+import warnings
 from pathlib import Path
 
 import pandas as pd
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
+from sklearn.exceptions import InconsistentVersionWarning
 
-BASE = Path(__file__).parent
-with open(BASE / "Mymdoel.pkl", "rb") as f:
-    model = pickle.load(f)
+BASE = Path(__file__).resolve().parent
+
+with warnings.catch_warnings():
+    warnings.simplefilter("ignore", InconsistentVersionWarning)
+    with open(BASE / "Mymdoel.pkl", "rb") as f:
+        model = pickle.load(f)
+
+if not hasattr(model, "multi_class"):
+    model.multi_class = "auto"
 
 FEATURES = list(model.feature_names_in_)
 COEF = dict(zip(FEATURES, model.coef_[0]))
 
-# Slider ranges and a "typical person" reference value for each input.
-# (Typical clinical ranges, not measured from your training data.)
+# Typical clinical slider ranges and reference values for per-feature contributions.
 RANGES = {
     "Glucose": dict(min=40, max=250, step=1, ref=120, unit="mg/dL"),
     "BloodPressure": dict(min=30, max=130, step=1, ref=69, unit="mmHg"),
@@ -55,7 +64,6 @@ def predict(req: PredictRequest):
     data = req.model_dump()
     df = pd.DataFrame([data])[FEATURES]
     p = float(model.predict_proba(df)[0][1])
-    # How far each input moves the result vs. a typical person (log-odds units)
     contributions = [
         {"feature": f, "effect": round(float(COEF[f] * (data[f] - RANGES[f]["ref"])), 3)}
         for f in FEATURES
